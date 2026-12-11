@@ -5,13 +5,25 @@ const tabSaveLead = document.getElementById("tabSaveButton");
 const dltField = document.getElementById("dltField");
 const dltLeads = document.getElementById("dltButton");
 const dltAllLeads = document.getElementById("dltAllButton");
-const noteField = document.getElementById("leadNote");
 let unOrdList = document.getElementById("unOrdListofLeads");
+
+function saveLeads() {
+  localStorage.setItem("leadArray", JSON.stringify(leadArray));
+}
+
+function addLead(url) {
+  leadArray.push({ url, note: "" });
+  saveLeads();
+  render(leadArray);
+}
 
 const leadsFromLocal = JSON.parse(localStorage.getItem("leadArray"));
 
 if (leadsFromLocal) {
-  leadArray = leadsFromLocal;
+  // Normalize legacy string entries into { url, note } objects
+  leadArray = leadsFromLocal.map((lead) =>
+    typeof lead === "string" ? { url: lead, note: "" } : lead,
+  );
   render(leadArray);
 }
 
@@ -25,9 +37,7 @@ tabSaveLead.addEventListener("click", function () {
     // the return variable should only have one entry
     // The chrome.tabs API works only in the context of Chrome extension
     // so browser console shows an error
-    leadArray.push(tabs[0].url);
-    localStorage.setItem("leadArray", JSON.stringify(leadArray));
-    render(leadArray);
+    addLead(tabs[0].url);
   });
 });
 
@@ -38,35 +48,43 @@ function render(leads) {
     <div class = "leadItems">
       <li class="leadItem">
           Lead ${i + 1}:
-          <a target = "_blank" href = "${leads[i]}">
-              ${leads[i]}
+          <a target = "_blank" href = "${leads[i].url}">
+              ${leads[i].url}
           </a>
       </li>
-      <textarea id = "leadNote" rows = "2" cols = "50" placeholder = "Enter notes about the Lead"></textarea>
+      <textarea class = "leadNote" data-index = "${i}" rows = "2" cols = "50" placeholder = "Enter notes about the Lead"></textarea>
     </div>`;
   }
 
   unOrdList.innerHTML = listItems;
+
+  // Populate textarea values via DOM property so special characters do not break HTML
+  const noteFields = unOrdList.querySelectorAll(".leadNote");
+  noteFields.forEach((textarea, index) => {
+    textarea.value = leads[index].note || "";
+  });
 }
 
+unOrdList.addEventListener("input", function (event) {
+  if (event.target.classList.contains("leadNote")) {
+    const index = Number(event.target.dataset.index);
+    if (leadArray[index]) {
+      leadArray[index].note = event.target.value;
+      saveLeads();
+    }
+  }
+});
+
 saveLead.addEventListener("click", function () {
-  leadArray.push(inputField.value);
+  addLead(inputField.value);
   inputField.value = "";
-
-  localStorage.setItem("leadArray", JSON.stringify(leadArray));
-
-  render(leadArray);
 });
 
 inputField.addEventListener("keydown", (event) => {
   if (inputField.value != "") {
     if (event.key === "Enter") {
-      leadArray.push(inputField.value);
+      addLead(inputField.value);
       inputField.value = "";
-
-      localStorage.setItem("leadArray", JSON.stringify(leadArray));
-
-      render(leadArray);
     }
   }
 });
@@ -76,7 +94,7 @@ dltLeads.addEventListener("click", function () {
   if (index !== -1) {
     leadArray.splice(index, 1);
   }
-  localStorage.setItem("leadArray", JSON.stringify(leadArray));
+  saveLeads();
   render(leadArray);
   dltField.value = "";
 

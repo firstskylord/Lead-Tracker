@@ -113,7 +113,7 @@ ul li a {
   padding-bottom: 0.5rem;
 }
 
-#leadNote {
+.leadNote {
   padding: 0.5rem;
   outline: none;
   border: none;
@@ -124,11 +124,11 @@ ul li a {
   resize: none;
 }
 
-#leadNote::placeholder {
+.leadNote::placeholder {
   color: #408a71b3;
   opacity: 1;
 }
 
-#leadNote:focus {
+.leadNote:focus {
   border-radius: 4px;
 }
