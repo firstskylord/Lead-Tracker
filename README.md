@@ -6,18 +6,19 @@ Lead Tracker started as a learning project inspired by Scrimba. The goal is to m
 
 - **Save Lead** — Save a lead or URL entered into the input field.
 - **Save Tab** — Save the URL of the current browser tab for later reference.
-- **Delete** - Enter the Lead number and delete specific lead.
+- **Delete** - Enter the Lead number and delete specific lead, with a cooldown of 3 seconds after each
 - **Delete All** — Clear all saved leads when you no longer need them.
+- **Notes** — Users can add notes for each lead, stored locally
 
 ## Preview
 
-<img width="582" height="629" alt="Screenshot 2026-10-31 at 07 25 54" src="https://github.com/user-attachments/assets/4f4e50fe-c0e7-4fb1-8a25-2a4782e8c068" />
+<img width="582" height="627" alt="695a6b4b60da5f5b0e437733b7b86ed986404b87838959b898ea2d32ec17ba3d" src="https://github.com/user-attachments/assets/2f72b01a-5492-4702-bae4-e07c41a0cb4a" />
 
 ## Getting Started
 
 ### 1. Download the Release
 1. Head over to the Releases Page of the repo or `https://github.com/firstskylord/Lead-Tracker/releases`
-2. Select the latest version and download the zip file, named in the format of `Lead.Tracker.v110.zip`
+2. Select the latest version and download the zip file, named in the format of `Lead.Tracker.v120.zip`
 3. Uncompress the zip file into desired directory.
 
 ### 2. Load the extension in your browser
